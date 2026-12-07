@@ -6,16 +6,17 @@
 <title>Ruben Sanosh | IT &amp; Cybersecurity Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="red-glow"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <nav>
-  <div class="wrap">
-    <span class="logo">RS<span>_</span></span>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">RS<span>_</span></a>
     <ul class="navlinks">
       <li><a href="#about">about</a></li>
       <li><a href="#skills">skills</a></li>
@@ -24,34 +25,70 @@
       <li><a href="#experience">experience</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
+    <a href="#contact" class="nav-cta">Get in touch</a>
   </div>
 </nav>
 
+<main id="top">
+
 <section class="hero">
-  <div class="wrap">
-    <div class="status-line">
-      <span class="status-dot"></span>
-      <span>open to remote work, internships and part-time roles &middot; Edmonton, AB</span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="status-line">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>open to remote work, internships and part-time roles &middot; Edmonton, AB</span>
+      </p>
+      <h1>
+        <span class="line-1">Ruben</span>
+        <span class="line-2">Sanosh<span class="cursor" aria-hidden="true"></span></span>
+      </h1>
+      <p class="tagline">IT &bull; Cybersecurity &bull; Linux &bull; Cloud &bull; AI Agents</p>
+      <p class="hero-sub">Grade 11 student building practical skills in Linux administration, networking, cloud fundamentals, and AI agent workflows through hands-on projects, including a self-hosted home server.</p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <ul class="stack-strip" aria-label="Core technologies">
+        <li>Ubuntu Server</li>
+        <li>Arch Linux</li>
+        <li>Networking</li>
+        <li>Cybersecurity</li>
+        <li>Cloud</li>
+        <li>AI Agents</li>
+      </ul>
     </div>
-    <h1>Ruben Sanosh<span class="cursor"></span></h1>
-    <p class="tagline">IT &bull; Cybersecurity &bull; Linux &bull; Cloud &bull; AI Agents</p>
-    <p class="hero-sub">Grade 11 student building practical skills in Linux administration, networking, cloud fundamentals, and AI agent workflows through hands-on projects, including a self-hosted home server.</p>
-    <div class="cta-row">
-      <a href="#projects" class="btn btn-primary">View projects</a>
-      <a href="#contact" class="btn btn-ghost">Get in touch</a>
-    </div>
+
+    <aside class="hero-card">
+      <div class="card-top">
+        <span>RS_2026</span>
+        <span class="card-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="card-screen">
+        <span class="screen-mark" aria-hidden="true">RS</span>
+        <span class="screen-tag"><i aria-hidden="true"></i> Edmonton, AB</span>
+      </div>
+      <div class="card-bottom">
+        <p class="card-kicker">IT &bull; Cybersecurity</p>
+        <p class="card-title">Linux &middot; Cloud &middot; AI Agents</p>
+      </div>
+    </aside>
   </div>
+  <div class="hero-watermark" aria-hidden="true">Ruben Sanosh</div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <span class="eyebrow">~/about</span>
-    <h2>About</h2>
-    <div class="about-grid">
+    <header class="sec-head">
       <div>
+        <p class="eyebrow"><span class="idx">01</span>~/about</p>
+        <h2>About</h2>
+      </div>
+    </header>
+    <div class="about-grid">
+      <div class="about-copy">
         <p>I'm a Grade 11 student in Edmonton with a growing interest in IT, cybersecurity, and applied AI. Most of what I know so far comes from experimenting on my own rather than formal coursework. I run a home server on Ubuntu Server that hosts a media library, a Minecraft server for friends, and custom AI agents and multi-agent workflows built with tool calling, RAG, and structured memory to automate repetitive tasks. On my personal machine I use Arch Linux, which has taught me a lot about how Linux systems actually work under the hood.</p>
         <p>Outside of technology, most of my experience comes from community work: organizing events at St. Alphonsa Syro Malabar Church, volunteering at the Edmonton Food Bank, and coaching youth soccer through the YMCA. These roles taught me how to manage responsibilities, communicate clearly, and follow through on tasks, skills I'm now applying to learning Linux administration, networking, cloud fundamentals, and agentic AI systems.</p>
-        <p><strong>Right now:</strong> I'm focused on building a stronger technical foundation through self-directed projects, with the goal of pursuing formal education and a career in IT, cybersecurity, or AI engineering.</p>
+        <p class="about-now"><strong>Right now:</strong> I'm focused on building a stronger technical foundation through self-directed projects, with the goal of pursuing formal education and a career in IT, cybersecurity, or AI engineering.</p>
       </div>
       <dl class="facts">
         <dt>Location</dt>
@@ -71,8 +108,12 @@
 
 <section id="skills">
   <div class="wrap">
-    <span class="eyebrow">~/skills</span>
-    <h2>Skills</h2>
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="idx">02</span>~/skills</p>
+        <h2>Skills</h2>
+      </div>
+    </header>
     <div class="skills-grid">
       <div class="skill-card">
         <h3>Systems</h3>
@@ -107,7 +148,7 @@
           <li>Familiar with core concepts like IAM, storage, and compute instances</li>
         </ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-card skill-card-wide">
         <h3>Professional</h3>
         <ul>
           <li>Public speaking and workshop facilitation</li>
@@ -122,65 +163,79 @@
 
 <section id="certifications">
   <div class="wrap">
-    <span class="eyebrow">~/certifications</span>
-    <h2>Certifications</h2>
-    <div class="cert-card">
-      <div class="cert-main">
-        <h3>Introduction to Linux (LFS101)</h3>
-        <p class="cert-issuer">The Linux Foundation</p>
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="idx">03</span>~/certifications</p>
+        <h2>Certifications</h2>
       </div>
-      <dl class="cert-meta">
-        <div>
-          <dt>Issued</dt>
-          <dd>September 12, 2026</dd>
+    </header>
+    <div class="cert-list">
+      <div class="cert-card">
+        <span class="row-idx" aria-hidden="true">01</span>
+        <div class="cert-main">
+          <h3>Introduction to Linux (LFS101)</h3>
+          <p class="cert-issuer">The Linux Foundation</p>
         </div>
-        <div>
-          <dt>Credential ID</dt>
-          <dd>LF-2roby705f2</dd>
-        </div>
-      </dl>
-    </div>
-    <div class="cert-card">
-      <div class="cert-main">
-        <h3>Introduction to Cybersecurity</h3>
-        <p class="cert-issuer">Cisco Networking Academy</p>
+        <dl class="cert-meta">
+          <div>
+            <dt>Issued</dt>
+            <dd>September 12, 2026</dd>
+          </div>
+          <div>
+            <dt>Credential ID</dt>
+            <dd class="meta-accent">LF-2roby705f2</dd>
+          </div>
+        </dl>
       </div>
-      <dl class="cert-meta">
-        <div>
-          <dt>Issued</dt>
-          <dd>November 2026</dd>
+      <div class="cert-card">
+        <span class="row-idx" aria-hidden="true">02</span>
+        <div class="cert-main">
+          <h3>Introduction to Cybersecurity</h3>
+          <p class="cert-issuer">Cisco Networking Academy</p>
         </div>
-        <div>
-          <dt>Status</dt>
-          <dd>Completed</dd>
-        </div>
-      </dl>
-    </div>
-    <div class="cert-card">
-      <div class="cert-main">
-        <h3>Fundamentals of AI Agents</h3>
-        <p class="cert-issuer">Hugging Face</p>
+        <dl class="cert-meta">
+          <div>
+            <dt>Issued</dt>
+            <dd>November 2026</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd class="meta-accent">Completed</dd>
+          </div>
+        </dl>
       </div>
-      <dl class="cert-meta">
-        <div>
-          <dt>Issued</dt>
-          <dd>November 2026</dd>
+      <div class="cert-card">
+        <span class="row-idx" aria-hidden="true">03</span>
+        <div class="cert-main">
+          <h3>Fundamentals of AI Agents</h3>
+          <p class="cert-issuer">Hugging Face</p>
         </div>
-        <div>
-          <dt>Status</dt>
-          <dd>Completed</dd>
-        </div>
-      </dl>
+        <dl class="cert-meta">
+          <div>
+            <dt>Issued</dt>
+            <dd>November 2026</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd class="meta-accent">Completed</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <span class="eyebrow">~/projects</span>
-    <h2>Projects</h2>
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="idx">04</span>~/projects</p>
+        <h2>Projects</h2>
+      </div>
+    </header>
     <div class="proj-grid">
       <div class="proj-card">
+        <span class="row-idx" aria-hidden="true">01</span>
         <div class="proj-top">
           <h3>Book Finder</h3>
           <span class="status live">live</span>
@@ -192,6 +247,7 @@
         </div>
       </div>
       <div class="proj-card">
+        <span class="row-idx" aria-hidden="true">02</span>
         <div class="proj-top">
           <h3>Home Server (Ubuntu Server)</h3>
           <span class="status active">active</span>
@@ -200,6 +256,7 @@
         <span class="proj-link">write-up in progress</span>
       </div>
       <div class="proj-card">
+        <span class="row-idx" aria-hidden="true">03</span>
         <div class="proj-top">
           <h3>Arch Linux Setup</h3>
           <span class="status active">active</span>
@@ -208,6 +265,7 @@
         <span class="proj-link">details coming soon</span>
       </div>
       <div class="proj-card">
+        <span class="row-idx" aria-hidden="true">04</span>
         <div class="proj-top">
           <h3>Home Network Practice</h3>
           <span class="status planned">planned</span>
@@ -216,6 +274,7 @@
         <span class="proj-link">details coming soon</span>
       </div>
       <div class="proj-card">
+        <span class="row-idx" aria-hidden="true">05</span>
         <div class="proj-top">
           <h3>Security Fundamentals Log</h3>
           <span class="status progress">in progress</span>
@@ -229,60 +288,66 @@
 
 <section id="experience">
   <div class="wrap">
-    <span class="eyebrow">~/experience</span>
-    <h2>Experience</h2>
-
-    <div class="exp-item">
-      <span class="exp-date">July 2026 to Present</span>
-      <div class="exp-role">
-        <h3>Front End Associate</h3>
-        <p class="exp-org">FreshCo Ltd. &middot; Alberta</p>
-        <ul>
-          <li>Process point-of-sale transactions accurately and handle daily cash reconciliation.</li>
-          <li>Follow loss-prevention procedures and verify age-restricted sales according to store policy.</li>
-          <li>Conduct routine stock checks and shelf audits to support inventory accuracy.</li>
-          <li>Handle customer questions and issues directly, working efficiently during busy periods.</li>
-        </ul>
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="idx">05</span>~/experience</p>
+        <h2>Experience</h2>
       </div>
-    </div>
+    </header>
 
-    <div class="exp-item">
-      <span class="exp-date">February 2024 to Present</span>
-      <div class="exp-role">
-        <h3>Community Organizer</h3>
-        <p class="exp-org">St. Alphonsa Syro Malabar Church &middot; Edmonton, AB</p>
-        <ul>
-          <li>Organize community events and outreach activities for local residents.</li>
-          <li>Work with local organizations to plan outreach strategies and share resources.</li>
-          <li>Lead workshops on civic engagement and community leadership.</li>
-          <li>Review feedback from participants to improve future events.</li>
-        </ul>
+    <div class="exp-list">
+      <div class="exp-item">
+        <span class="exp-date">July 2026 to Present</span>
+        <div class="exp-role">
+          <h3>Front End Associate</h3>
+          <p class="exp-org">FreshCo Ltd. &middot; Alberta</p>
+          <ul>
+            <li>Process point-of-sale transactions accurately and handle daily cash reconciliation.</li>
+            <li>Follow loss-prevention procedures and verify age-restricted sales according to store policy.</li>
+            <li>Conduct routine stock checks and shelf audits to support inventory accuracy.</li>
+            <li>Handle customer questions and issues directly, working efficiently during busy periods.</li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <div class="exp-item">
-      <span class="exp-date">October 2025 to December 2025</span>
-      <div class="exp-role">
-        <h3>Volunteer</h3>
-        <p class="exp-org">Edmonton Food Bank &middot; Edmonton, AB</p>
-        <ul>
-          <li>Sorted and distributed food donations to families in need.</li>
-          <li>Worked with a team to keep pantry operations running smoothly and safely.</li>
-          <li>Kept accurate records of inventory and distribution.</li>
-        </ul>
+      <div class="exp-item">
+        <span class="exp-date">February 2024 to Present</span>
+        <div class="exp-role">
+          <h3>Community Organizer</h3>
+          <p class="exp-org">St. Alphonsa Syro Malabar Church &middot; Edmonton, AB</p>
+          <ul>
+            <li>Organize community events and outreach activities for local residents.</li>
+            <li>Work with local organizations to plan outreach strategies and share resources.</li>
+            <li>Lead workshops on civic engagement and community leadership.</li>
+            <li>Review feedback from participants to improve future events.</li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <div class="exp-item">
-      <span class="exp-date">March 2025 to July 2025</span>
-      <div class="exp-role">
-        <h3>Youth Soccer Coach</h3>
-        <p class="exp-org">YMCA of Northern Alberta &middot; Edmonton, AB</p>
-        <ul>
-          <li>Planned training sessions suited to different skill levels.</li>
-          <li>Gave individual feedback to help players improve.</li>
-          <li>Created a positive environment focused on participation and learning.</li>
-        </ul>
+      <div class="exp-item">
+        <span class="exp-date">October 2025 to December 2025</span>
+        <div class="exp-role">
+          <h3>Volunteer</h3>
+          <p class="exp-org">Edmonton Food Bank &middot; Edmonton, AB</p>
+          <ul>
+            <li>Sorted and distributed food donations to families in need.</li>
+            <li>Worked with a team to keep pantry operations running smoothly and safely.</li>
+            <li>Kept accurate records of inventory and distribution.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <span class="exp-date">March 2025 to July 2025</span>
+        <div class="exp-role">
+          <h3>Youth Soccer Coach</h3>
+          <p class="exp-org">YMCA of Northern Alberta &middot; Edmonton, AB</p>
+          <ul>
+            <li>Planned training sessions suited to different skill levels.</li>
+            <li>Gave individual feedback to help players improve.</li>
+            <li>Created a positive environment focused on participation and learning.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -290,22 +355,32 @@
 
 <section id="contact">
   <div class="wrap">
-    <span class="eyebrow">~/contact</span>
-    <h2>Let's connect</h2>
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="idx">06</span>~/contact</p>
+        <h2>Let's connect</h2>
+      </div>
+    </header>
     <div class="contact-box">
-      <p>I'm looking for remote opportunities, internships, or part-time roles in IT, and happy to connect with anyone interested in Linux, networking, cybersecurity, or AI agents.</p>
+      <div class="contact-copy">
+        <p>I'm looking for remote opportunities, internships, or part-time roles in IT, and happy to connect with anyone interested in Linux, networking, cybersecurity, or AI agents.</p>
+      </div>
       <div class="contact-links">
         <a href="mailto:rubensanosh@gmail.com">rubensanosh@gmail.com</a>
         <a href="https://www.linkedin.com/in/rubensanosh/" target="_blank" rel="noopener">linkedin.com/in/rubensanosh</a>
         <a href="https://github.com/RubenSanosh" target="_blank" rel="noopener">github.com/RubenSanosh</a>
-        <a href="#" style="pointer-events:none; opacity:0.6;">Edmonton, AB, Canada</a>
+        <a href="#" class="is-static" aria-disabled="true" tabindex="-1">Edmonton, AB, Canada</a>
       </div>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
-  <p>Built and maintained by Ruben Sanosh. Last updated November 2026.</p>
+  <div class="wrap">
+    <p>Built and maintained by Ruben Sanosh. Last updated November 2026.</p>
+  </div>
 </footer>
 
 </body>
