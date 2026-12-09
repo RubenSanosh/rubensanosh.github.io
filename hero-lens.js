@@ -261,7 +261,7 @@
       return {
         strength: number(cs.getPropertyValue('--fisheye-strength'), 0.09),
         edge: number(cs.getPropertyValue('--fisheye-edge'), 0.7),
-        chroma: number(cs.getPropertyValue('--fisheye-chroma'), 0.0056)
+        chroma: number(cs.getPropertyValue('--fisheye-chroma'), 0.009)
       };
     };
 

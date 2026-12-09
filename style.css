@@ -31,10 +31,10 @@
                             .30 = extreme. Pushed by main.js into the shader.
        --fisheye-edge     : extra curvature toward the rim (0 = spherical).
        --fisheye-chroma   : red/blue split at the rim, as a fraction of the
-                            hero box (0.0056 ≈ 2.4px on a 900px-tall hero). */
+                            hero box (0.009 ≈ 3.9px on a 900px-tall hero). */
   --fisheye-strength:0.09;
   --fisheye-edge:0.7;
-  --fisheye-chroma:0.0056;
+  --fisheye-chroma:0.009;
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
