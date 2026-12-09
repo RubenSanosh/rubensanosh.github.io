@@ -4,6 +4,70 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // A generated displacement map gives the hero a slight tube curvature.
+  const heroTube = document.querySelector('.hero__tube');
+  const crtMap = document.getElementById('crt-map');
+
+  if (heroTube && crtMap) {
+    let mapTimer = 0;
+    let mapReady = false;
+
+    const buildCrtMap = () => {
+      const rect = heroTube.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      try {
+        const mapWidth = 480;
+        const mapHeight = Math.max(1, Math.min(960, Math.round(mapWidth * (rect.height / rect.width))));
+        const canvas = document.createElement('canvas');
+        canvas.width = mapWidth;
+        canvas.height = mapHeight;
+
+        const context = canvas.getContext('2d');
+        if (!context) return;
+
+        const image = context.createImageData(mapWidth, mapHeight);
+        const centerX = (mapWidth - 1) / 2;
+        const centerY = (mapHeight - 1) / 2;
+        const edge = 0.5;
+
+        for (let y = 0; y < mapHeight; y += 1) {
+          const ny = (y - centerY) / centerY;
+
+          for (let x = 0; x < mapWidth; x += 1) {
+            const nx = (x - centerX) / centerX;
+            const radius = Math.min(1, Math.hypot(nx, ny) / Math.SQRT2);
+            const falloff = radius * radius;
+            const offset = (y * mapWidth + x) * 4;
+
+            image.data[offset] = Math.max(0, Math.min(255, Math.round(128 - edge * nx * falloff * 255)));
+            image.data[offset + 1] = Math.max(0, Math.min(255, Math.round(128 - edge * ny * falloff * 255)));
+            image.data[offset + 2] = 128;
+            image.data[offset + 3] = 255;
+          }
+        }
+
+        context.putImageData(image, 0, 0);
+        const url = canvas.toDataURL('image/png');
+        crtMap.setAttribute('href', url);
+        crtMap.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+
+        if (!mapReady) {
+          mapReady = true;
+          heroTube.classList.add('is-warped');
+        }
+      } catch {
+        // Keep the unwarped text if the browser cannot build the filter map.
+      }
+    };
+
+    buildCrtMap();
+    window.addEventListener('resize', () => {
+      window.clearTimeout(mapTimer);
+      mapTimer = window.setTimeout(buildCrtMap, 140);
+    });
+  }
+
   // Local time in Edmonton, shown in the top bar.
   const clock = document.querySelector('[data-clock]');
   if (clock) {
@@ -59,57 +123,6 @@
         menuOpen.focus();
       });
     }
-  }
-
-  // Move the greeting rows sideways as the hero scrolls out.
-  const hero = document.querySelector('.hero');
-  const greetingLines = Array.from(document.querySelectorAll('[data-shift]'));
-
-  if (hero && greetingLines.length && !reduceMotion.matches) {
-    const motion = greetingLines.map((line) => ({
-      node: line,
-      base: Number.parseFloat(line.dataset.base || '0'),
-      speed: Number.parseFloat(line.dataset.speed || '1'),
-      direction: Number.parseFloat(line.dataset.dir || '1')
-    }));
-
-    let target = 0;
-    let current = 0;
-    let frame = 0;
-
-    const paint = () => {
-      motion.forEach((item) => {
-        const shift = item.base + current * item.speed * item.direction;
-        item.node.style.setProperty('--shift', `${shift.toFixed(3)}vw`);
-      });
-    };
-
-    const tick = () => {
-      frame = 0;
-      const distance = target - current;
-
-      if (Math.abs(distance) < 0.01) {
-        current = target;
-        paint();
-        return;
-      }
-
-      current += distance * 0.16;
-      paint();
-      frame = window.requestAnimationFrame(tick);
-    };
-
-    const readScroll = () => {
-      const travel = Math.max(hero.offsetHeight * 0.9, 1);
-      const progress = Math.min(Math.max(window.scrollY, 0) / travel, 1);
-      target = progress * 26;
-      if (!frame) frame = window.requestAnimationFrame(tick);
-    };
-
-    paint();
-    window.addEventListener('scroll', readScroll, { passive: true });
-    window.addEventListener('resize', readScroll);
-    readScroll();
   }
 
   // TinySweeper: the network's training board, handed to the visitor.
