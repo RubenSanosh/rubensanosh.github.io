@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ruben Sanosh — IT, cybersecurity, and self-hosted systems</title>
-<meta name="description" content="Ruben Sanosh is a Grade 11 student in Edmonton building practical IT, cybersecurity, Linux, cloud, and AI agent skills through self-hosted projects.">
+<title>Ruben Sanosh — IT, cybersecurity, and AI/ML engineering</title>
+<meta name="description" content="Ruben Sanosh is a Grade 11 student in Edmonton building practical IT, cybersecurity, AI/ML, Linux, cloud, and AI agent skills through self-hosted projects.">
 <meta name="theme-color" content="#1717d6">
-<meta property="og:title" content="Ruben Sanosh — IT, cybersecurity, and self-hosted systems">
-<meta property="og:description" content="A Grade 11 student in Edmonton learning Linux, networking, cloud, and AI agent workflows by running the systems himself.">
+<meta property="og:title" content="Ruben Sanosh — IT, cybersecurity, and AI/ML engineering">
+<meta property="og:description" content="A Grade 11 student in Edmonton learning Linux, networking, cloud, AI/ML, and AI agent workflows by running the systems himself.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rubensanosh.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -36,11 +36,10 @@
     <span class="topbar__mark" aria-hidden="true"></span>
     ruben sanosh
   </a>
-  <p class="topbar__telemetry" aria-hidden="true">
-    <span class="topbar__dot" aria-hidden="true"></span>
-    <span>Edmonton, AB</span>
-    <span class="topbar__slash">/</span>
-    <time data-clock>MT</time>
+  <p class="topbar__local" aria-hidden="true">
+    <span class="topbar__city">Edmonton</span>
+    <span class="topbar__local-rule"></span>
+    <span class="topbar__clock" data-clock>MT</span>
   </p>
   <button class="topbar__menu" type="button" aria-haspopup="dialog" aria-controls="index-menu" aria-expanded="false" data-menu-open>
     <span>Index</span>
@@ -80,7 +79,7 @@
 <main id="main">
 
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <h1 class="sr-only" id="hero-title">Ruben Sanosh — IT, cybersecurity, and self-hosted systems in Edmonton</h1>
+    <h1 class="sr-only" id="hero-title">Ruben Sanosh — IT, cybersecurity, and AI/ML engineering in Edmonton</h1>
     <div class="hero__name" aria-hidden="true">RUBEN</div>
 
     <div class="hero__wall" aria-hidden="true">
@@ -172,7 +171,7 @@
 
     <div class="hero__footer">
       <div class="hero__intro">
-        <p class="hero__tagline">IT, cybersecurity, and the systems I self-host.</p>
+        <p class="hero__tagline">IT, cybersecurity, and AI/ML engineering. Built on systems I self-host.</p>
         <p class="hero__meta">Edmonton, Alberta · Open to remote work, internships, and part-time roles · <span class="lang-pair">English / <span lang="ml">മലയാളം</span></span></p>
       </div>
       <a class="hero__scroll" href="#about">
@@ -180,6 +179,9 @@
         <span class="hero__arrow" aria-hidden="true">↓</span>
       </a>
     </div>
+
+    <div class="hero__glass" aria-hidden="true"></div>
+    <div class="hero__sweep" aria-hidden="true"></div>
   </section>
 
   <section class="section" id="about" aria-labelledby="about-title">
@@ -394,21 +396,26 @@
         </div>
 
         <figure class="project-board">
-          <div class="board" aria-hidden="true">
+          <div class="board" data-tinysweeper aria-hidden="true">
             <div class="board__bar">
-              <span>TinySweeper</span>
-              <span>6 × 6 / 4 mines</span>
+              <span class="board__title"><span class="board__mark" aria-hidden="true"></span>TinySweeper</span>
+              <span data-game-status>6 × 6 / 4 mines</span>
             </div>
-            <div class="board__grid">
-              <div class="cell">1</div><div class="cell cell--mine"></div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div>
-              <div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell cell--mine"></div><div class="cell">1</div>
-              <div class="cell">1</div><div class="cell">1</div><div class="cell cell--zero"></div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div>
-              <div class="cell cell--mine"></div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell cell--zero"></div>
-              <div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell cell--mine"></div><div class="cell">1</div><div class="cell cell--zero"></div>
-              <div class="cell cell--zero"></div><div class="cell cell--zero"></div><div class="cell">1</div><div class="cell">1</div><div class="cell">1</div><div class="cell cell--zero"></div>
+            <div class="board__grid" data-game-grid>
+              <div class="cell is-revealed">1</div><div class="cell is-revealed is-mine"></div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div>
+              <div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed is-mine"></div><div class="cell is-revealed">1</div>
+              <div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed is-zero"></div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div>
+              <div class="cell is-revealed is-mine"></div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed is-zero"></div>
+              <div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed is-mine"></div><div class="cell is-revealed">1</div><div class="cell is-revealed is-zero"></div>
+              <div class="cell is-revealed is-zero"></div><div class="cell is-revealed is-zero"></div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed">1</div><div class="cell is-revealed is-zero"></div>
+            </div>
+            <div class="board__foot" hidden>
+              <p class="board__hint" id="tinysweeper-hint">Click to dig · hold, right-click, or F to flag</p>
+              <button class="board__reset" type="button" data-game-reset>New board</button>
             </div>
           </div>
-          <figcaption>A solved 6 × 6 board. The network plays from the unrevealed state.</figcaption>
+          <p class="sr-only" role="status" aria-live="polite" data-game-live></p>
+          <figcaption>The network's 6 × 6 training ground. <span class="board__wink">(It's playable.)</span></figcaption>
         </figure>
       </article>
 

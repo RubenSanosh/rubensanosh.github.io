@@ -8,14 +8,16 @@ Static HTML, CSS, and a small amount of vanilla JavaScript on GitHub Pages. No f
 
 - `index.html` — the entire page
 - `style.css` — the design: palette, type, layout, responsive rules
-- `main.js` — the scroll-driven greeting wall, section reveals, local clock, and index dialog
+- `main.js` — the scroll-driven greeting wall, section reveals, local clock, index dialog, and playable TinySweeper board
 - `favicon.svg` — the site mark
 
 ## The design
 
-A cobalt broadcast screen opens the page: greetings in many languages move sideways against a ghosted `RUBEN` as you scroll. Below it, the site settles into a warm paper dossier for the written work, and the contact section returns to the blue screen.
+A cobalt broadcast screen opens the page: greetings in many languages move sideways against a ghosted `RUBEN` as you scroll. The screen is treated like curved CRT glass, with scanlines, a slow refresh band, a glass reflection, and a chromatic edge on the type. Below it, the site settles into a warm paper dossier for the written work, and the contact section returns to the blue screen.
 
 The colours are blue, white, and black. The display and interface type is Archivo, metadata is JetBrains Mono, and the greeting wall loads Noto Sans subsets only for the script it needs.
+
+The featured TinySweeper board is a real 6 × 6 game with four mines. Click to dig, right-click or hold to flag, or use `F` on a focused cell. The board is generated on first click and has a reset control.
 
 ## Running locally
 
@@ -34,6 +36,8 @@ Sections and copy are in `index.html`. The design tokens are the custom properti
 ## Accessibility
 
 The greeting wall is decorative and marked `aria-hidden`; the real page title and description are in the document outline. Reduced-motion users get a static hero and no scroll reveals. The full index is a native modal dialog with focus handled by the browser.
+
+TinySweeper cells are labelled buttons with a live game status, so the board can be played with the keyboard as well as a pointer.
 
 ## Elsewhere
 
