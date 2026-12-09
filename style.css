@@ -442,10 +442,11 @@ button{ font:inherit; color:inherit; }
   top:50%;
   left:50%;
   z-index:1;
+  --name-alpha:.36;
   width:min(118vw,2000px);
   height:auto;
   transform:translate(-50%,-52%);
-  opacity:.2;
+  opacity:var(--name-alpha);
   user-select:none;
   pointer-events:none;
 }
@@ -608,7 +609,7 @@ button{ font:inherit; color:inherit; }
 }
 @keyframes hero-name-in{
   from{ opacity:0; }
-  to{ opacity:.2; }
+  to{ opacity:var(--name-alpha); }
 }
 
 /* ============================================================
