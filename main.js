@@ -4,11 +4,16 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // A generated displacement map gives the hero a slight tube curvature.
+  // Hero lens: a single WebGL pass replaces the SVG displacement filter and
+  // owns the greeting-wall motion (see hero-lens.js). It returns false only
+  // when WebGL is unavailable, in which case the SVG filter below is kept as
+  // a static fallback: warped look, but no scroll motion, because animating
+  // anything inside an SVG filter forces Firefox to re-run it every frame.
+  const lensReady = window.HeroLens ? window.HeroLens.init() : false;
   const heroTube = document.querySelector('.hero__tube');
   const crtMap = document.getElementById('crt-map');
 
-  if (heroTube && crtMap) {
+  if (!lensReady && heroTube && crtMap) {
     let mapTimer = 0;
     let mapReady = false;
 
@@ -62,10 +67,11 @@
     };
 
     buildCrtMap();
-    window.addEventListener('resize', () => {
+    const onResize = () => {
       window.clearTimeout(mapTimer);
       mapTimer = window.setTimeout(buildCrtMap, 140);
-    });
+    };
+    window.addEventListener('resize', onResize, { passive: true });
   }
 
   // Local time in Edmonton, shown in the top bar.
@@ -460,46 +466,8 @@
     reset(false);
   }
 
-  // Sideways scroll on the greeting rows as the visitor scrolls down.
-  const hero = document.querySelector('.hero');
-  const shiftItems = Array.from(document.querySelectorAll('[data-shift]')).map((node) => ({
-    node,
-    direction: Number(node.dataset.dir) || 1,
-    speed: Number(node.dataset.speed) || 1,
-    base: Number(node.dataset.base) || 0
-  }));
-
-  if (hero && shiftItems.length && !reduceMotion.matches) {
-    let target = 0;
-    let current = 0;
-    let rafId = 0;
-
-    const updateTarget = () => {
-      const heroHeight = Math.max(1, hero.offsetHeight);
-      const progress = Math.max(0, Math.min(1.5, window.scrollY / heroHeight));
-      target = progress * 36;
-      if (!rafId) rafId = window.requestAnimationFrame(tick);
-    };
-
-    const tick = () => {
-      rafId = 0;
-      current += (target - current) * 0.14;
-      if (Math.abs(target - current) < 0.01) {
-        current = target;
-      } else {
-        rafId = window.requestAnimationFrame(tick);
-      }
-
-      shiftItems.forEach((item) => {
-        const shift = item.base + current * item.speed * item.direction;
-        item.node.style.setProperty('--shift', `${shift.toFixed(3)}vw`);
-      });
-    };
-
-    window.addEventListener('scroll', updateTarget, { passive: true });
-    window.addEventListener('resize', updateTarget, { passive: true });
-    updateTarget();
-  }
+  // Sideways scroll on the greeting rows now lives in hero-lens.js: the rows
+  // are static geometry and the shift is a texture offset inside the shader.
 
   // Reveal the printed sections as they enter the viewport.
   const revealItems = Array.from(document.querySelectorAll('.reveal'));

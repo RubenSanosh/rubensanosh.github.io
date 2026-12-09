@@ -8,7 +8,8 @@ Static HTML, CSS, and a small amount of vanilla JavaScript on GitHub Pages. No f
 
 - `index.html` — the entire page
 - `style.css` — the design: palette, type, layout, responsive rules
-- `main.js` — the scroll-driven greeting wall, section reveals, local clock, index dialog, and playable TinySweeper board
+- `hero-lens.js` — one WebGL pass that draws the curved greeting wall and its colour fringe
+- `main.js` — section reveals, local clock, index dialog, and playable TinySweeper board
 - `favicon.svg` — the site mark
 
 ## The design
@@ -31,7 +32,11 @@ Then visit `http://localhost:8000`.
 
 ## Editing
 
-Sections and copy are in `index.html`. The design tokens are the custom properties at the top of `style.css`. The greeting rows are marked with `data-shift`, `data-dir`, `data-speed`, and `data-base`; the base value is the starting horizontal offset in `vw`, and the scroll shift is applied by `main.js`.
+Sections and copy are in `index.html`. The design tokens are the custom properties at the top of `style.css`.
+
+The greeting wall is drawn by `hero-lens.js`. The DOM rows are still the source of truth: each line carries `data-dir`, `data-speed`, and `data-base` (its starting offset in `vw`), and the module rasterises them once into a texture atlas, then applies the barrel warp and red/blue split in a single full-screen fragment shader. Scrolling only changes a per-row texture offset, so nothing inside the effect is re-rasterised or re-filtered per frame. The loop stops when the motion settles and pauses while the hero is off-screen or the tab is hidden.
+
+The look is tuned with three custom properties in `:root`: `--fisheye-strength` (centre bulge), `--fisheye-edge` (extra curvature at the rim), and `--fisheye-chroma` (colour split at the rim, as a fraction of the hero width). They are unitless so the effect is identical at any resolution or DPR. Browsers without WebGL get the old SVG filter as a static fallback.
 
 ## Accessibility
 
