@@ -475,6 +475,7 @@ button{ font:inherit; color:inherit; }
   gap:clamp(20px,4vw,76px);
   width:max-content;
   transform:translate3d(var(--shift,-20vw),0,0);
+  will-change:transform;
 }
 .greeting{
   display:inline-block;

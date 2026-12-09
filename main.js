@@ -460,6 +460,47 @@
     reset(false);
   }
 
+  // Sideways scroll on the greeting rows as the visitor scrolls down.
+  const hero = document.querySelector('.hero');
+  const shiftItems = Array.from(document.querySelectorAll('[data-shift]')).map((node) => ({
+    node,
+    direction: Number(node.dataset.dir) || 1,
+    speed: Number(node.dataset.speed) || 1,
+    base: Number(node.dataset.base) || 0
+  }));
+
+  if (hero && shiftItems.length && !reduceMotion.matches) {
+    let target = 0;
+    let current = 0;
+    let rafId = 0;
+
+    const updateTarget = () => {
+      const heroHeight = Math.max(1, hero.offsetHeight);
+      const progress = Math.max(0, Math.min(1.5, window.scrollY / heroHeight));
+      target = progress * 36;
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    const tick = () => {
+      rafId = 0;
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.01) {
+        current = target;
+      } else {
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      shiftItems.forEach((item) => {
+        const shift = item.base + current * item.speed * item.direction;
+        item.node.style.setProperty('--shift', `${shift.toFixed(3)}vw`);
+      });
+    };
+
+    window.addEventListener('scroll', updateTarget, { passive: true });
+    window.addEventListener('resize', updateTarget, { passive: true });
+    updateTarget();
+  }
+
   // Reveal the printed sections as they enter the viewport.
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
 
